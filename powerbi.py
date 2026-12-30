@@ -16,7 +16,7 @@ def generate(base):
     save(model/'definition.pbism',dict(version='4.2',settings={}))
     save(report/'definition/version.json',item('versionMetadata','1.0.0',version='2.0.0'))
     theme=dict(name='CY24SU06',reportVersionAtImport=dict(visual='1.8.91',report='2.0.91',page='1.3.91'),type='SharedResources')
-    save(report/'definition/report.json',item('report','3.5.0',themeCollection=dict(baseTheme=theme)))
+    save(report/'definition/report.json',item('report','3.3.0',themeCollection=dict(baseTheme=theme)))
     def read(name):
         with (base/name).open() as f:return list(csv.reader(f))[1:]
     tests=read('backtest.csv')
@@ -44,6 +44,6 @@ def generate(base):
             state=dict(Category=dict(projections=[dict(projection(name,'Column'),active=True)]),Y=dict(projections=[projection(label,'Measure')]))
             props=dict(text={'expr':{'Literal':{'Value':"'"+label+"'"}}},show={'expr':{'Literal':{'Value':'true'}}})
             visual=dict(visualType='clusteredBarChart',query=dict(queryState=state),visualContainerObjects=dict(title=[dict(properties=props)]))
-            save(pages/pid/'visuals'/vid/'visual.json',item('visualContainer','2.16.0',name=vid,position=pos,visual=visual))
+            save(pages/pid/'visuals'/vid/'visual.json',item('visualContainer','2.13.0',name=vid,position=pos,visual=visual))
     save(pages/'pages.json',item('pagesMetadata','1.1.0',pageOrder=order,activePageName=order[0]))
     save(model/'model.bim',dict(compatibilityLevel=1606,model=dict(culture='en-US',tables=tables)))
