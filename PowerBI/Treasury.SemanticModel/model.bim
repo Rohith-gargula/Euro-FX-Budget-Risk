@@ -2,6 +2,7 @@
   "compatibilityLevel": 1606,
   "model": {
     "culture": "en-US",
+    "sourceQueryCulture": "en-US",
     "tables": [
       {
         "name": "Currency",
@@ -9,49 +10,63 @@
           {
             "name": "Currency",
             "sourceColumn": "Currency",
-            "dataType": "string"
+            "dataType": "string",
+            "lineageTag": "9061a005-b6f7-515c-b60a-f0e350c58dd5",
+            "summarizeBy": "none"
           },
           {
             "name": "M1",
             "sourceColumn": "M1",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "27e0dc3f-e403-5ea5-a8dc-d1193975ebb6",
+            "summarizeBy": "none"
           },
           {
             "name": "M2",
             "sourceColumn": "M2",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "d62d3d76-222a-5a45-bba3-292a4a9b1425",
+            "summarizeBy": "none"
           },
           {
             "name": "M3",
             "sourceColumn": "M3",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "392a7d29-1718-5c93-a3c1-058fdbb95835",
+            "summarizeBy": "none"
           },
           {
             "name": "M4",
             "sourceColumn": "M4",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "cd085505-7298-58df-81b7-fbcf1235c074",
+            "summarizeBy": "none"
           }
         ],
         "measures": [
           {
             "name": "Currency \u2022 VaR 95 EUR",
             "expression": "MAX('Currency'[M1])",
-            "formatString": "#,0.00"
+            "formatString": "#,0.00",
+            "lineageTag": "e3d1e779-bc54-53ea-8abf-c050f0a5aa5d"
           },
           {
             "name": "Currency \u2022 Expected shortfall EUR",
             "expression": "MAX('Currency'[M2])",
-            "formatString": "#,0.00"
+            "formatString": "#,0.00",
+            "lineageTag": "10b4f4d3-d1d2-593b-9e80-a156d2831c2a"
           },
           {
             "name": "Currency \u2022 Peak increase EUR",
             "expression": "MAX('Currency'[M3])",
-            "formatString": "#,0.00"
+            "formatString": "#,0.00",
+            "lineageTag": "7d055b64-d426-5393-ae25-d0a6df30f3f8"
           },
           {
             "name": "Currency \u2022 Forecast breaches out of 72",
             "expression": "MAX('Currency'[M4])",
-            "formatString": "0"
+            "formatString": "0",
+            "lineageTag": "2d86f62a-27de-5e82-934e-afe92cf3b610"
           }
         ],
         "partitions": [
@@ -60,10 +75,16 @@
             "mode": "import",
             "source": {
               "type": "m",
-              "expression": "#table(type table [Currency=text,M1=number,M2=number,M3=number,M4=number], {{\"USD\",3138.54,4520.78,7394.96,6},{\"GBP\",2537.31,3639.19,5630.5,2},{\"PLN\",2207.8,2916.03,4229.25,4},{\"SEK\",2906.93,3242.74,3726.59,8},{\"CHF\",2216.75,4807.3,14864.35,6},{\"INR\",3074.52,5034.98,9421.47,4}})"
+              "expression": [
+                "let",
+                "    Source = #table(type table [Currency=text,M1=number,M2=number,M3=number,M4=number], {{\"USD\",3138.54,4520.78,7394.96,6},{\"GBP\",2537.31,3639.19,5630.5,2},{\"PLN\",2207.8,2916.03,4229.25,4},{\"SEK\",2906.93,3242.74,3726.59,8},{\"CHF\",2216.75,4807.3,14864.35,6},{\"INR\",3074.52,5034.98,9421.47,4}})",
+                "in",
+                "    Source"
+              ]
             }
           }
-        ]
+        ],
+        "lineageTag": "875e4483-1311-5406-ad95-3c69987fe409"
       },
       {
         "name": "Cover",
@@ -71,49 +92,63 @@
           {
             "name": "Cover",
             "sourceColumn": "Cover",
-            "dataType": "string"
+            "dataType": "string",
+            "lineageTag": "72b02e00-36f4-5221-93d5-098b5acfb55a",
+            "summarizeBy": "none"
           },
           {
             "name": "M1",
             "sourceColumn": "M1",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "cd645f2d-f15f-5588-b2c2-419bc3a4f359",
+            "summarizeBy": "none"
           },
           {
             "name": "M2",
             "sourceColumn": "M2",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "effe9ece-0b20-5fec-8432-08bc783a7010",
+            "summarizeBy": "none"
           },
           {
             "name": "M3",
             "sourceColumn": "M3",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "f671a27c-967b-5a4a-8bcb-1ad049734723",
+            "summarizeBy": "none"
           },
           {
             "name": "M4",
             "sourceColumn": "M4",
-            "dataType": "double"
+            "dataType": "double",
+            "lineageTag": "8ccb6ac4-f3c2-54c5-ae23-36337af05331",
+            "summarizeBy": "none"
           }
         ],
         "measures": [
           {
             "name": "Cover \u2022 Mean extra EUR",
             "expression": "MAX('Cover'[M1])",
-            "formatString": "#,0.00"
+            "formatString": "#,0.00",
+            "lineageTag": "bdc55d97-7e55-535f-8170-9aec99cd2b3f"
           },
           {
             "name": "Cover \u2022 VaR 95 EUR",
             "expression": "MAX('Cover'[M2])",
-            "formatString": "#,0.00"
+            "formatString": "#,0.00",
+            "lineageTag": "1e106421-e180-5176-b2df-517dc3b027c7"
           },
           {
             "name": "Cover \u2022 Expected shortfall EUR",
             "expression": "MAX('Cover'[M3])",
-            "formatString": "#,0.00"
+            "formatString": "#,0.00",
+            "lineageTag": "45f43f8f-fd19-595f-9f5b-aaaa721525c5"
           },
           {
             "name": "Cover \u2022 Gap after 10% euro drop EUR",
             "expression": "MAX('Cover'[M4])",
-            "formatString": "#,0.00"
+            "formatString": "#,0.00",
+            "lineageTag": "07941800-19e8-523a-bc6d-facd8d86c655"
           }
         ],
         "partitions": [
@@ -122,10 +157,31 @@
             "mode": "import",
             "source": {
               "type": "m",
-              "expression": "#table(type table [Cover=text,M1=number,M2=number,M3=number,M4=number], {{\"0%\",-160.33,6150.63,8415.89,97333.33},{\"25%\",629.75,5362.97,7061.92,64750.0},{\"50%\",1419.83,4575.31,5707.95,32166.67},{\"75%\",2209.92,3787.66,4353.97,0},{\"100%\",3000.0,3000.0,3000.0,0}})"
+              "expression": [
+                "let",
+                "    Source = #table(type table [Cover=text,M1=number,M2=number,M3=number,M4=number], {{\"0%\",-160.33,6150.63,8415.89,97333.33},{\"25%\",629.75,5362.97,7061.92,64750.0},{\"50%\",1419.83,4575.31,5707.95,32166.67},{\"75%\",2209.92,3787.66,4353.97,0},{\"100%\",3000.0,3000.0,3000.0,0}})",
+                "in",
+                "    Source"
+              ]
             }
           }
-        ]
+        ],
+        "lineageTag": "66de47d7-a271-5a12-a881-e2370c04b790"
+      }
+    ],
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Currency\", \"Cover\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
       }
     ]
   }

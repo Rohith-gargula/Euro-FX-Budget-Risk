@@ -41,3 +41,17 @@ class Checks(unittest.TestCase):
             for role in json.loads(p.read_text())['visual']['query']['queryState'].values():
                 table,key=role['projections'][0]['queryRef'].split('.')
                 self.assertIn(key,tables[table])
+
+    def test_desktop_queries(self):
+        m=json.loads(Path('PowerBI/Treasury.SemanticModel/model.bim').read_text())['model']
+        self.assertEqual(m['defaultPowerBIDataSourceVersion'],'powerBI_V3')
+        order=next(a['value'] for a in m['annotations'] if a['name']=='PBI_QueryOrder')
+        self.assertEqual(json.loads(order),['Currency','Cover'])
+        for t,n in zip(m['tables'],[6,5],strict=True):
+            part=t['partitions'][0]
+            self.assertEqual(t['name'],part['name'])
+            self.assertEqual(part['source']['type'],'m')
+            lines=part['source']['expression']
+            self.assertEqual(lines[0],'let')
+            self.assertEqual(lines[-1].strip(),'Source')
+            self.assertEqual(lines[1].count('{"'),n)
