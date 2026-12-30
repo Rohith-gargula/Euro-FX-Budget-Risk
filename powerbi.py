@@ -33,7 +33,6 @@ def generate(base):
         expr='#table(type table ['+name+'=text,'+','.join(k+'=number' for k in keys)+'], {'+','.join('{"'+r[0]+'",'+','.join(r[1:])+'}' for r in rows)+'})'
         columns=[dict(name=k,sourceColumn=k,dataType='double' if k!=name else 'string') for k in [name]+keys]
         measures=[dict(name=label,expression=f"MAX('{name}'[{k}])",formatString='#,0.00' if 'EUR' in label else '0') for label,k in zip(labels,keys)]
-        tables.append(dict(name=name,columns=columns,measures=measures,partitions=[dict(name=name,mode='import',source=dict(type='m',expression=['let','    Source = '+expr,'in','    Source']))]))
         pid=f'{i:020x}'
         order.append(pid)
         save(pages/pid/'page.json',item('page','2.0.0',name=pid,displayName=title,displayOption='FitToPage',height=720,width=1280))
@@ -43,6 +42,7 @@ def generate(base):
             columns[0]['sortByColumn']='CoverageRank'
             columns.append(dict(name='CoverageRank',sourceColumn='CoverageRank',dataType='int64',isHidden=True))
             expr='Table.AddIndexColumn('+expr+', "CoverageRank", 0, 1, Int64.Type)'
+        tables.append(dict(name=name,columns=columns,measures=measures,partitions=[dict(name=name,mode='import',source=dict(type='m',expression=['let','    Source = '+expr,'in','    Source']))]))
         def lit(value):
             return dict(expr=dict(Literal=dict(Value=value)))
         def color(hexcode):

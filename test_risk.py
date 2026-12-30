@@ -75,3 +75,12 @@ class Checks(unittest.TestCase):
                     self.assertTrue(r<=l or b<=t or x>=w or y>=h)
                 boxes.append((x,y,r,b))
             self.assertEqual(len(boxes),8)
+
+    def test_rank_is_materialized_in_power_query(self):
+        model=json.loads(Path('PowerBI/Treasury.SemanticModel/model.bim').read_text())
+        cover=next(t for t in model['model']['tables'] if t['name']=='Cover')
+        source=cover['partitions'][0]['source']['expression'][1]
+        self.assertIn('Source = Table.AddIndexColumn(#table(',source)
+        self.assertTrue(source.endswith(', "CoverageRank", 0, 1, Int64.Type)'))
+        import re
+        self.assertEqual(re.findall(r'"(\d+%)"',source),['0%','25%','50%','75%','100%'])
