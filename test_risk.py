@@ -36,7 +36,7 @@ class Checks(unittest.TestCase):
         model=json.loads(Path('PowerBI/Treasury.SemanticModel/model.bim').read_text())
         tables={t['name']:{f['name'] for f in t['columns']+t['measures']} for t in model['model']['tables']}
         visuals=[p for p in files if p.name=='visual.json']
-        self.assertEqual(len(visuals),8)
+        self.assertEqual(len(visuals),16)
         for p in visuals:
             for role in json.loads(p.read_text())['visual']['query']['queryState'].values():
                 table,key=role['projections'][0]['queryRef'].split('.')
@@ -55,3 +55,23 @@ class Checks(unittest.TestCase):
             self.assertEqual(lines[0],'let')
             self.assertEqual(lines[-1].strip(),'Source')
             self.assertEqual(lines[1].count('{"'),n)
+
+    def test_coverage_order_and_gap(self):
+        rows=[r for r in read('scenarios') if r['premium_bps']=='25']
+        self.assertEqual([int(r['cover_pct']) for r in rows],[0,25,50,75,100])
+        self.assertEqual([r['cover_pct'] for r in rows if float(r['gap_10pct_drop_EUR'])==0],['75','100'])
+        table=json.loads(Path('PowerBI/Treasury.SemanticModel/model.bim').read_text())['model']['tables'][1]
+        self.assertEqual(table['columns'][0]['sortByColumn'],'CoverageRank')
+
+    def test_layout(self):
+        for p in Path('PowerBI').rglob('page.json'):
+            boxes=[]
+            for v in p.parent.rglob('visual.json'):
+                a=json.loads(v.read_text())['position']
+                x,y=a['x'],a['y']
+                r,b=x+a['width'],y+a['height']
+                self.assertTrue(0<=x<r<=1280 and 0<=y<b<=720)
+                for l,t,w,h in boxes:
+                    self.assertTrue(r<=l or b<=t or x>=w or y>=h)
+                boxes.append((x,y,r,b))
+            self.assertEqual(len(boxes),8)

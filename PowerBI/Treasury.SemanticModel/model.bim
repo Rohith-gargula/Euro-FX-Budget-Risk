@@ -67,6 +67,21 @@
             "expression": "MAX('Currency'[M4])",
             "formatString": "0",
             "lineageTag": "2d86f62a-27de-5e82-934e-afe92cf3b610"
+          },
+          {
+            "name": "Currency KPI 1",
+            "expression": "\"\u20ac100k per currency\"",
+            "lineageTag": "ffb2236c-9949-58bc-8702-40c03fb3219c"
+          },
+          {
+            "name": "Currency KPI 2",
+            "expression": "FORMAT(DIVIDE(SUM('Currency'[M4]),72*COUNTROWS('Currency')), \"0.00%\")",
+            "lineageTag": "ce14069f-2306-5216-b0f8-4c29345b9c5f"
+          },
+          {
+            "name": "Currency KPI 3",
+            "expression": "IF(SUM('Currency'[M4]) > 3.6 * COUNTROWS('Currency'), \"Review limits\", \"Monitor\")",
+            "lineageTag": "4187e4ac-321d-522e-9a04-251c7a03e222"
           }
         ],
         "partitions": [
@@ -93,6 +108,7 @@
             "name": "Cover",
             "sourceColumn": "Cover",
             "dataType": "string",
+            "sortByColumn": "CoverageRank",
             "lineageTag": "72b02e00-36f4-5221-93d5-098b5acfb55a",
             "summarizeBy": "none"
           },
@@ -123,6 +139,14 @@
             "dataType": "double",
             "lineageTag": "8ccb6ac4-f3c2-54c5-ae23-36337af05331",
             "summarizeBy": "none"
+          },
+          {
+            "name": "CoverageRank",
+            "sourceColumn": "CoverageRank",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "94af46a0-5108-5861-898c-54ddbcea67d5",
+            "summarizeBy": "none"
           }
         ],
         "measures": [
@@ -149,6 +173,21 @@
             "expression": "MAX('Cover'[M4])",
             "formatString": "#,0.00",
             "lineageTag": "07941800-19e8-523a-bc6d-facd8d86c655"
+          },
+          {
+            "name": "Cover KPI 1",
+            "expression": "\"\u20ac1.2m at 25 bp\"",
+            "lineageTag": "1b8f8e8e-3240-55fe-8ab4-f6a180aa79bf"
+          },
+          {
+            "name": "Cover KPI 2",
+            "expression": "\"\u20ac36,000\"",
+            "lineageTag": "541f5cad-0bbb-56bc-a7ee-efc94febd632"
+          },
+          {
+            "name": "Cover KPI 3",
+            "expression": "COALESCE(CONCATENATEX(TOPN(1,FILTER('Cover','Cover'[M4]=0),'Cover'[CoverageRank],ASC),'Cover'[Cover],\"\"),\"None\")",
+            "lineageTag": "7eaaadb6-9a76-568a-aba9-4872c9db39db"
           }
         ],
         "partitions": [
