@@ -1,7 +1,7 @@
 # FX budget risk for euro-area importers
 [Run the interactive scenario](https://rohith-gargula.github.io/Rohith-gargula/fx/) · [SQL](risk.sql) · [Python](build.py) · [Month-end rates](monthly.csv)
 
-[![Interactive currency risk dashboard](preview.png)](https://rohith-gargula.github.io/Rohith-gargula/fx/)
+
 
 ## Treasury decision
 
@@ -27,6 +27,17 @@ At a 25 basis point lock cost, **75% is the first tested quarter-step that close
 **Power BI Desktop.** Download or clone the full repository, open `PowerBI/Treasury.pbip` and refresh. Two pages compare monthly currency risk and annual coverage scenarios. Power Query embeds summary tables so no local data paths are needed. Python regenerates the source. Both pages were checked in Power BI Desktop after refresh. With all coverage levels selected, the lowest tested cover with no stress gap is 75%. Select 50% to see a remaining gap of €32,167.
 
 Run `python build.py` then `python -m unittest -v` from the repository root. Tests use the frozen historical snapshot.
+
+
+## Dashboard walkthrough
+
+Monthly USD invoice costs with a 3% reserve
+
+[![Monthly USD invoice costs with a 3% reserve](fx.png)](https://rohith-gargula.github.io/Rohith-gargula/fx/)
+
+Simulated annual costs at 75% cover
+
+[![Simulated annual costs at 75% cover](fx-detail.png)](https://rohith-gargula.github.io/Rohith-gargula/fx/)
 
 ## Single-currency invoice analysis
 
