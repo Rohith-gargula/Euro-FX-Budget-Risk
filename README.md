@@ -3,6 +3,33 @@
 
 [![Interactive currency risk dashboard](preview.png)](https://rohith-gargula.github.io/Rohith-gargula/fx/)
 
+## Treasury decision
+
+For a hypothetical €1.2m annual invoice book, how much cover keeps a 10% euro decline within a €36,000 reserve?
+
+At a 25 basis point lock cost, **75% is the first tested quarter-step that closes the gap**. Compare executable prices for 50% and 75% cover before committing. The higher cover costs about €790 more on average in this simulation. It also removes some upside when the euro strengthens.
+
+| Share locked | Mean extra cost | Annual 95% VaR | Worst 5% average | Stress gap |
+|---:|---:|---:|---:|---:|
+|0%|−€160|€6,151|€8,416|€97,333|
+|50%|€1,420|€4,575|€5,708|€32,167|
+|75%|€2,210|€3,788|€4,354|€0|
+|100%|€3,000|€3,000|€3,000|€0|
+
+[Scenario grid](scenarios.csv) · [Rolling forecasts](backtest.csv) · [Power BI project](PowerBI/) · [Tests](test_risk.py)
+
+**Forecast validation.** In 2020–2025 the monthly 95% limit was exceeded 30 times in 432 forecasts (6.94% versus 5% nominal). SEK had 8 breaches in 72 months and GBP had 2. Each forecast takes the 57th ordered loss from the preceding 60 months. A short window, discrete ranks and shared currency shocks limit interpretation. These historical exceptions warrant further monitoring before operational use.
+
+**Simulation design.** For each of 10,000 simulated years, Python draws 12 months with replacement from 2015–2025 using seed 2026. Each €100k monthly basket resets to equal euro weights. Sampling all six currencies together preserves contemporaneous dependence. Annual VaR uses rank 9,500 and Expected Shortfall averages the largest 500 annual costs. This in-sample bootstrap misses serial dependence and unprecedented shocks.
+
+**Stress assumptions.** The stress case applies a 10% decline in foreign units per euro to each invoice relative to booking, increasing uncovered euro cost by 1/0.9 − 1 or 11.11%. Covered amounts settle at booking cost plus a hypothetical fee. Real forwards include rate differentials, spreads and maturity effects. This simplified comparison excludes collateral, early settlement and cash timing. Annual funding gaps can hide interim liquidity needs.
+
+**Power BI Desktop.** Download or clone the full repository, open `PowerBI/Treasury.pbip` and refresh. Two pages compare monthly currency risk and annual coverage scenarios. Power Query embeds summary tables so no local data paths are needed. Python regenerates the source. Automated checks validate JSON and field references. Desktop rendering still needs Windows verification.
+
+Run `python build.py` then `python -m unittest -v` from the repository root. Tests use the frozen historical snapshot.
+
+## Single-currency invoice analysis
+
 **Which invoices deserve a liquidity review?** For a €100,000 booking with €3,000 held in reserve, USD exceeded the reserve twice as often as CHF. Yet CHF produced a much larger single shortfall. Track both the frequency of funding gaps and the amount needed in a stress month.
 
 |Invoice currency|Months above 3% out of 132|95th percentile cost increase|Largest gap after reserve|

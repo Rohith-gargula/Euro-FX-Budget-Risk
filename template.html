@@ -10,6 +10,20 @@ Simulate a foreign supplier payment from one month-end to the next using ECB ref
 <svg viewBox="0 0 890 245" role="img" aria-label="Monthly percentage changes with a dashed cash buffer line" id="chart"></svg>
 <div id="insight"></div></figure>
 <details><summary>How to read these numbers</summary><p>132 monthly payments per currency, January 2015 through December 2025. Divide the previous month's last published rate by this month's last rate and subtract one. A positive result increases euro cost. The 95th percentile is observation 126 in ascending order. The buffer only changes the funding threshold. No hedge, spread, interest or fee is included. Historical outcomes cannot guarantee coverage.</p></details>
+<article><small>FORECAST CHECK · 2020–2025</small><h2 id="hits"></h2>Each forecast used the preceding 60 months. A 95% limit targets about 3.6 breaches in 72 months. Across all six currencies, 30 of 432 forecasts were exceeded. The currencies share market events, so the results are correlated.</article>
+<hr style="margin:36px 0;border:1px solid #dae2dc">
+<small>02 &nbsp; / &nbsp; TREASURY DECISION · SEPARATE ANNUAL SCENARIO</small>
+<h2>How much risk would you pay to remove?</h2>
+A €1.2m annual budget funds twelve €100k monthly baskets split equally across all six currencies. Each of 10,000 simulated years samples twelve historical months with replacement.
+<nav><label>Share locked · <span id="locked"></span><input id="cover" type="range" min="0" max="100" step="5" value="50"></label>
+<label>Lock cost · <span id="feeLabel"></span> bp<input id="fee" type="range" min="0" max="100" step="5" value="25"></label>
+<label>Euro decline · <span id="shockLabel"></span><input id="shock" type="range" min="0" max="25" value="10"></label></nav>
+<section aria-live="polite"><article>Mean extra cost<strong id="mean"></strong></article><article>95% annual VaR<strong id="var"></strong></article><article>Worst 5% average<strong id="es"></strong></article></section>
+<figure><h3>Average extra cost in the worst 500 years</h3>
+Unhedged <span id="full"></span><div style="background:#b45625;height:14px;margin:6px 0 16px"></div>
+Selected cover <span id="partial"></span><div id="bar" style="background:#087b70;height:14px;margin:6px 0 16px"></div>
+<p id="trade"></p><b id="gap"></b></figure>
+<small>The stress case applies the same euro decline to every payment with a fixed 3% reserve. Lock cost is hypothetical and applies only to covered spend. 100 basis points = 1%. Resampling preserves same-month currency relationships but misses persistent shocks. No live quotes or actual savings.</small>
 <footer><small>Source · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">European Central Bank</a> · Simulated invoices · <a href="https://github.com/Rohith-gargula">More projects</a></small></footer></main>
 <script>
 const data=DATA_HERE, el=id=>document.getElementById(id), euro=n=>n.toLocaleString('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
@@ -25,4 +39,19 @@ for(let t of [-10,-5,0,5,10,15])s+='<path stroke="#d6e0df" d="M50 '+y(t/100)+'h8
 rows.forEach(([d,x],i)=>{let l=52+i*6.25;s+='<rect x="'+l+'" y="'+Math.min(138,y(x))+'" width="5" height="'+Math.abs(760*x)+'" fill="'+(x>b?'#c55720':'#087b70')+'"><title>'+d+' · '+(100*x).toFixed(2)+'%</title></rect>';if(i%12===0)s+='<text x="'+l+'" y="238">'+d.slice(0,4)+'</text>'});
 el('chart').innerHTML=s+'<path stroke="#142d39" stroke-dasharray="5 4" d="M50 '+y(b)+'h830"/>';
 }document.oninput=draw;draw()
+const sim=SUMMARY_HERE;
+function scenario(){
+const h=+el('cover').value/100,f=+el('fee').value/10000,d=+el('shock').value/100;
+const loss=x=>1200000*((1-h)*x+h*f);
+el('hits').textContent=el('cc').value+' exceeded its monthly risk limit '+sim.hits[el('cc').value]+' times in 72 months';
+for(const [k,v] of Object.entries({locked:el('cover').value+'%',feeLabel:el('fee').value,shockLabel:el('shock').value+'%'}))el(k).textContent=v;
+for(const k of ['mean','var','es'])el(k).textContent=euro(loss(sim[k]));
+el('full').textContent=euro(1200000*sim.es);el('partial').textContent=euro(loss(sim.es));
+const max=Math.max(loss(sim.es),1200000*sim.es);
+el('full').nextElementSibling.style.width=100*1200000*sim.es/max+'%';
+el('bar').style.width=100*loss(sim.es)/max+'%';
+el('trade').textContent='Change versus no cover · Mean cost '+euro(loss(sim.mean)-1200000*sim.mean)+' · Worst 5% average '+euro(loss(sim.es)-1200000*sim.es);
+el('gap').textContent='Stress funding gap after €36,000 reserve · '+euro(Math.max(0,loss(1/(1-d)-1)-36000));
+}
+document.addEventListener('input',scenario);scenario()
 </script></html>

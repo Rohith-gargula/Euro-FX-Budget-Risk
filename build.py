@@ -44,3 +44,13 @@ with (base/'stress.csv').open('w',newline='') as f:
         es = (sum(x for x,d in losses[-6:]) + .6*losses[-7][0])/6.6
         assert var <= es <= losses[-1][0]
         w.writerow([c,round(var,2),round(es,2),round(losses[-1][0],2),losses[-1][1],sum(x>3000 for x,d in losses)])
+
+from analytics import export
+export(series,base)
+from powerbi import generate
+generate(base)
+from analytics import annual,backtest
+paths=annual(series)
+summary=dict(mean=sum(paths)/len(paths),var=paths[9499],es=sum(paths[-500:])/500,
+             hits={c:sum(t[-1] for t in backtest(rows)) for c,rows in series.items()})
+out.write_text(out.read_text(encoding='utf8').replace('SUMMARY_HERE',json.dumps(summary)),encoding='utf8')

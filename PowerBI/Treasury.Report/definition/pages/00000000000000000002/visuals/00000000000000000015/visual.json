@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "00000000000000000015",
+  "position": {
+    "x": 650,
+    "y": 15,
+    "height": 335,
+    "width": 610,
+    "z": 1
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cover"
+                    }
+                  },
+                  "Property": "Cover"
+                }
+              },
+              "queryRef": "Cover.Cover",
+              "nativeQueryRef": "Cover",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cover"
+                    }
+                  },
+                  "Property": "Cover \u2022 VaR 95 EUR"
+                }
+              },
+              "queryRef": "Cover.Cover \u2022 VaR 95 EUR",
+              "nativeQueryRef": "Cover \u2022 VaR 95 EUR"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cover \u2022 VaR 95 EUR'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

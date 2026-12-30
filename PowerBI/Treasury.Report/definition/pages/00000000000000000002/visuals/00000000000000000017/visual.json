@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "00000000000000000017",
+  "position": {
+    "x": 650,
+    "y": 365,
+    "height": 335,
+    "width": 610,
+    "z": 3
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cover"
+                    }
+                  },
+                  "Property": "Cover"
+                }
+              },
+              "queryRef": "Cover.Cover",
+              "nativeQueryRef": "Cover",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cover"
+                    }
+                  },
+                  "Property": "Cover \u2022 Gap after 10% euro drop EUR"
+                }
+              },
+              "queryRef": "Cover.Cover \u2022 Gap after 10% euro drop EUR",
+              "nativeQueryRef": "Cover \u2022 Gap after 10% euro drop EUR"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cover \u2022 Gap after 10% euro drop EUR'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
