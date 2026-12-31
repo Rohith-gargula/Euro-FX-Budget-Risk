@@ -1,4 +1,6 @@
 # FX budget risk for euro-area importers
+
+![Euro-FX-Budget-Risk project cover](https://raw.githubusercontent.com/Rohith-gargula/Rohith-gargula/main/gallery/fx-cover.svg)
 [Run the interactive scenario](https://rohith-gargula.github.io/Rohith-gargula/fx/) · [SQL](risk.sql) · [Python](build.py) · [Month-end rates](monthly.csv)
 
 
@@ -33,11 +35,21 @@ Run `python build.py` then `python -m unittest -v` from the repository root. Tes
 
 Monthly USD invoice costs with a 3% reserve
 
+<details>
+<summary>View Monthly USD invoice costs with a 3% reserve</summary>
+
 [![Monthly USD invoice costs with a 3% reserve](fx.png)](https://rohith-gargula.github.io/Rohith-gargula/fx/)
+
+</details>
 
 Simulated annual costs at 75% cover
 
+<details>
+<summary>View Simulated annual costs at 75% cover</summary>
+
 [![Simulated annual costs at 75% cover](fx-detail.png)](https://rohith-gargula.github.io/Rohith-gargula/fx/)
+
+</details>
 
 ## Single-currency invoice analysis
 
